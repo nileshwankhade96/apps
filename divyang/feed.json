@@ -117,19 +117,21 @@
  "results": [
   {
    "exam": "कर्मचारी निवड आयोग (SSC) — Combined Hindi Translators Examination 2025",
-   "declared": "अंतिम निकाल घोषित",
+   "declared": "अंतिम निकाल",
    "date": "१४ डिसेंबर २०२६",
    "how": "निकाल SSC च्या संकेतस्थळावरील Notice Board वर PDF स्वरूपात आहे. आपला रोल नंबर त्यात शोधा.",
    "link": "https://ssc.gov.in/home/notice-board",
-   "source": "SSC अधिकृत Notice Board"
+   "source": "SSC अधिकृत Notice Board",
+   "pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Final%20Result_Write-Up_CHTE_2025_14122026.pdf"
   },
   {
    "exam": "कर्मचारी निवड आयोग (SSC) — Sub Inspector in Delhi Police & CAPFs Examination 2026 (Paper-I)",
-   "declared": "तात्पुरती उत्तरपत्रिका (tentative answer keys) व उमेदवाराच्या उत्तरांची प्रत जाहीर; हरकत नोंदवण्याची सोय",
+   "declared": "तात्पुरती उत्तरपत्रिका व हरकत नोंदवण्याची सोय",
    "date": "१५ डिसेंबर २०२६",
    "how": "उत्तरपत्रिका व आपली उत्तरे SSC च्या Notice Board वरील लिंकवरून पाहा. हरकतीची मुदत संकेतस्थळावर दिली आहे.",
    "link": "https://ssc.gov.in/home/notice-board",
-   "source": "SSC अधिकृत Notice Board"
+   "source": "SSC अधिकृत Notice Board",
+   "pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/SICPO_2026_P1_Tentative_asnwer_key_15122026.pdf"
   },
   {
    "exam": "महाराष्ट्र लोकसेवा आयोग (MPSC) — जाहिरात क्र. १२५/२०२५, महिला व बाल विकास विभाग (अधीक्षक, निरीक्षक इ.)",
