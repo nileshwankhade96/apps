@@ -1,0 +1,82 @@
+name: feed-update
+# Writes divyang/feed.json from a base64 dispatch input, byte for byte.
+# Nothing is written unless the payload decodes to non-empty, valid JSON.
+on:
+  workflow_dispatch:
+    inputs:
+      feed_b64:
+        description: "base64 of the complete feed.json (base64 -w0 feed.json)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the payload and write the file
+        env:
+          FEED_B64: ${{ inputs.feed_b64 }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, sys
+
+          raw = "".join(os.environ.get("FEED_B64", "").split())
+          if not raw:
+              sys.exit("REFUSED: feed_b64 is empty")
+
+          try:
+              data = base64.b64decode(raw, validate=True)
+          except Exception as e:
+              sys.exit("REFUSED: payload is not valid base64: %s" % e)
+
+          if not data.strip():
+              sys.exit("REFUSED: decoded content is empty")
+
+          try:
+              doc = json.loads(data.decode("utf-8"))
+          except Exception as e:
+              sys.exit("REFUSED: decoded content is not valid JSON: %s" % e)
+
+          if not isinstance(doc, dict):
+              sys.exit("REFUSED: decoded JSON is not an object")
+
+          path = pathlib.Path("divyang/feed.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_bytes(data)
+
+          digest = hashlib.sha256(data).hexdigest()
+          jobs = doc.get("jobs") or []
+          results = doc.get("results") or []
+          print("wrote %d bytes" % len(data))
+          print("sha256 %s" % digest)
+          print("jobs %d results %d" % (len(jobs), len(results)))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
+              s.write("feed written\n\n")
+              s.write("```\n")
+              s.write("bytes  %d\n" % len(data))
+              s.write("sha256 %s\n" % digest)
+              s.write("jobs   %d\n" % len(jobs))
+              s.write("results %d\n" % len(results))
+              s.write("```\n")
+          PY
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name build-bot
+          git config user.email bot@users.noreply.github.com
+          git add divyang/feed.json
+          if git diff --cached --quiet; then echo "no change: the feed is already identical"; exit 0; fi
+          git commit -m "update divyang/feed.json"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 3; done
+      - name: Show what is in the repo now
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib
+          b = pathlib.Path("divyang/feed.json").read_bytes()
+          print("repo file bytes %d" % len(b))
+          print("repo file sha256 %s" % hashlib.sha256(b).hexdigest())
+          PY
