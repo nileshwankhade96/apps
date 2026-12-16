@@ -51,12 +51,15 @@ jobs:
           if not isinstance(doc, dict):
               sys.exit("REFUSED: decoded JSON is not an object")
 
+          jobs = doc.get("jobs")
+          if not isinstance(jobs, list) or not jobs:
+              sys.exit("REFUSED: payload has no jobs array, or it is empty")
+
           path = pathlib.Path("divyang/feed.json")
           path.parent.mkdir(parents=True, exist_ok=True)
           path.write_bytes(data)
 
           digest = hashlib.sha256(data).hexdigest()
-          jobs = doc.get("jobs") or []
           results = doc.get("results") or []
           print("wrote %d bytes" % len(data))
           print("sha256 %s" % digest)
