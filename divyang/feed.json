@@ -24,7 +24,9 @@
    "note_en": "The revised plan for 2,105 posts was approved on 4 December 2026. The date of the advertisement is still not announced.",
    "source_en": "Persons with Disabilities Welfare Department, Government of Maharashtra - official page",
    "count_en": "2,105",
-   "checked_en": "2026-12-16"
+   "checked_en": "2026-12-16",
+   "total_posts": 2105,
+   "stream": "other"
   },
   {
    "cat": "central",
@@ -49,13 +51,13 @@
    "source_en": "ABP Live (11 December 2026) and News18 Hindi (12 December 2026) - official notice not seen directly",
    "count_en": "112",
    "checked_en": "2026-12-12",
-   "reservation": "yes",
-   "reservation_split": [
-    {
-     "cat": "locomotor",
-     "count": "112"
-    }
-   ]
+   "total_posts": 112,
+   "pwd_reserved": true,
+   "pwd_total": 112,
+   "pwd_breakdown": {
+    "locomotor": 112
+   },
+   "stream": "rrb"
   },
   {
    "cat": "other",
@@ -88,21 +90,15 @@
     "locomotor"
    ],
    "disability_types_complete": false,
-   "reservation": "yes",
-   "reservation_split": [
-    {
-     "cat": "visual",
-     "count": "14"
-    },
-    {
-     "cat": "hearing",
-     "count": "11"
-    },
-    {
-     "cat": "locomotor",
-     "count": "5"
-    }
-   ]
+   "total_posts": 37,
+   "pwd_reserved": true,
+   "pwd_total": 37,
+   "pwd_breakdown": {
+    "visual": 14,
+    "hearing": 11,
+    "locomotor": 5
+   },
+   "stream": "teaching"
   },
   {
    "cat": "other",
@@ -129,7 +125,10 @@
    "age_max": 54,
    "last_iso": "2026-12-30",
    "min_edu": "5th",
-   "reservation": "yes"
+   "total_posts": 19,
+   "pwd_reserved": true,
+   "pwd_total": 19,
+   "stream": "other"
   },
   {
    "cat": "other",
@@ -153,7 +152,10 @@
    "count_en": "16",
    "checked_en": "2026-12-16",
    "last_iso": "2026-12-31",
-   "reservation": "yes"
+   "total_posts": 16,
+   "pwd_reserved": true,
+   "pwd_total": 16,
+   "stream": "other"
   },
   {
    "cat": "other",
@@ -197,25 +199,16 @@
     "hearing": 75
    },
    "disability_types_complete": true,
-   "reservation": "yes",
-   "reservation_split": [
-    {
-     "cat": "visual",
-     "count": "25"
-    },
-    {
-     "cat": "hearing",
-     "count": "6"
-    },
-    {
-     "cat": "locomotor",
-     "count": "3"
-    },
-    {
-     "cat": "intellectual",
-     "count": "2"
-    }
-   ]
+   "total_posts": 36,
+   "pwd_reserved": true,
+   "pwd_total": 36,
+   "pwd_breakdown": {
+    "visual": 25,
+    "hearing": 6,
+    "locomotor": 3,
+    "intellectual": 2
+   },
+   "stream": "other"
   },
   {
    "cat": "other",
@@ -240,21 +233,15 @@
    "source_en": "Department of Social Justice and Empowerment of Persons with Disabilities, Madhya Pradesh - official SJMIS portal (each advertisement linked there)",
    "count_en": "11",
    "checked_en": "2026-12-16",
-   "reservation": "yes",
-   "reservation_split": [
-    {
-     "cat": "visual",
-     "count": "1"
-    },
-    {
-     "cat": "hearing",
-     "count": "3"
-    },
-    {
-     "cat": "locomotor",
-     "count": "1"
-    }
-   ]
+   "total_posts": 11,
+   "pwd_reserved": true,
+   "pwd_total": 11,
+   "pwd_breakdown": {
+    "visual": 1,
+    "hearing": 3,
+    "locomotor": 1
+   },
+   "stream": "other"
   },
   {
    "cat": "other",
@@ -279,7 +266,10 @@
    "source_en": "Naukari Adda (December 2026) - cites the official advertisement; the official advertisement itself was not found",
    "count_en": "10",
    "checked_en": "2026-12-15",
-   "reservation": "yes"
+   "total_posts": 10,
+   "pwd_reserved": true,
+   "pwd_total": 10,
+   "stream": "other"
   },
   {
    "cat": "mh",
@@ -295,7 +285,6 @@
    "pdf": "https://vvcmc.in/wp-content/uploads/2026/11/%E0%A4%9C%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%A4%20-%20FINAL.pdf",
    "source": "वसई विरार शहर महानगरपालिका — अधिकृत जाहिरात (जावक क्र. वविशम/आस्था/1580/2026, दि. २५/११/२०२६)",
    "checked": "2026-12-16",
-   "reservation": "yes",
    "last_iso": "2026-12-17",
    "dept_en": "Vasai Virar City Municipal Corporation",
    "post_en": "Various Group-C posts in 18 cadres (Junior Engineer, Clerk-Typist, Deputy Fire Station Officer and others)",
@@ -306,7 +295,10 @@
    "apply_en": "Online only, at https://vvcmc.in/. Applications opened on 26 November 2026.",
    "note_en": "156 posts across 18 Group-C cadres. Disability reservation is 4% of the total posts (clause 4.3 of the advertisement); the advertisement does not give a cadre-wise split. The maximum age for candidates with disabilities is 45 years.",
    "source_en": "Vasai Virar City Municipal Corporation - official advertisement (outward No. VVCMC/Astha/1580/2026 dated 25/11/2026)",
-   "checked_en": "2026-12-16"
+   "checked_en": "2026-12-16",
+   "total_posts": 156,
+   "pwd_reserved": true,
+   "stream": "other"
   }
  ],
  "results": [
