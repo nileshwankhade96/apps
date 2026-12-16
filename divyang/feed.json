@@ -59,7 +59,8 @@
    "pwd_breakdown": {
     "locomotor": 112
    },
-   "stream": "rrb"
+   "stream": "rrb",
+   "needs_check": true
   },
   {
    "id": "hp-dse-lecturer-37-2026",
@@ -277,7 +278,8 @@
    "total_posts": 10,
    "pwd_reserved": true,
    "pwd_total": 10,
-   "stream": "other"
+   "stream": "other",
+   "needs_check": true
   },
   {
    "id": "mh-vvcmc-groupc-18-2026",
