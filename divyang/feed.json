@@ -48,7 +48,14 @@
    "note_en": "Appointments on 40 ATVM machines at 26 stations. No written exam. Prayagraj 15, Kanpur Central 12, Aligarh 8 posts. The official notice could not be found on the NCR website on 16 December 2026; the link given is only the NCR home page.",
    "source_en": "ABP Live (11 December 2026) and News18 Hindi (12 December 2026) - official notice not seen directly",
    "count_en": "112",
-   "checked_en": "2026-12-12"
+   "checked_en": "2026-12-12",
+   "reservation": "yes",
+   "reservation_split": [
+    {
+     "cat": "locomotor",
+     "count": "112"
+    }
+   ]
   },
   {
    "cat": "other",
@@ -80,7 +87,22 @@
     "hearing",
     "locomotor"
    ],
-   "disability_types_complete": false
+   "disability_types_complete": false,
+   "reservation": "yes",
+   "reservation_split": [
+    {
+     "cat": "visual",
+     "count": "14"
+    },
+    {
+     "cat": "hearing",
+     "count": "11"
+    },
+    {
+     "cat": "locomotor",
+     "count": "5"
+    }
+   ]
   },
   {
    "cat": "other",
@@ -106,7 +128,8 @@
    "age_min": 18,
    "age_max": 54,
    "last_iso": "2026-12-30",
-   "min_edu": "5th"
+   "min_edu": "5th",
+   "reservation": "yes"
   },
   {
    "cat": "other",
@@ -129,7 +152,8 @@
    "source_en": "Mancherial district website (official) - notice and application form published on 14 December 2026",
    "count_en": "16",
    "checked_en": "2026-12-16",
-   "last_iso": "2026-12-31"
+   "last_iso": "2026-12-31",
+   "reservation": "yes"
   },
   {
    "cat": "other",
@@ -172,7 +196,26 @@
     "default": 40,
     "hearing": 75
    },
-   "disability_types_complete": true
+   "disability_types_complete": true,
+   "reservation": "yes",
+   "reservation_split": [
+    {
+     "cat": "visual",
+     "count": "25"
+    },
+    {
+     "cat": "hearing",
+     "count": "6"
+    },
+    {
+     "cat": "locomotor",
+     "count": "3"
+    },
+    {
+     "cat": "intellectual",
+     "count": "2"
+    }
+   ]
   },
   {
    "cat": "other",
@@ -196,7 +239,22 @@
    "note_en": "Gwalior 5 posts (last date 1 January 2027), Chhindwara 3 (26 December), Ujjain 2 (20 December), Satna 1 (23 December). Posts are reserved separately for visual, hearing, locomotor and multiple disabilities.",
    "source_en": "Department of Social Justice and Empowerment of Persons with Disabilities, Madhya Pradesh - official SJMIS portal (each advertisement linked there)",
    "count_en": "11",
-   "checked_en": "2026-12-16"
+   "checked_en": "2026-12-16",
+   "reservation": "yes",
+   "reservation_split": [
+    {
+     "cat": "visual",
+     "count": "1"
+    },
+    {
+     "cat": "hearing",
+     "count": "3"
+    },
+    {
+     "cat": "locomotor",
+     "count": "1"
+    }
+   ]
   },
   {
    "cat": "other",
@@ -220,7 +278,35 @@
    "note_en": "Only permanent residents of Madhya Pradesh with a live registration at an employment exchange can apply. Advertisement No. LUNI/Karmi/N.Kr.463/2026/737 dated 19 November 2026. The advertisement was not found on the corporation's official website; the link given is a news report, so this entry is unverified.",
    "source_en": "Naukari Adda (December 2026) - cites the official advertisement; the official advertisement itself was not found",
    "count_en": "10",
-   "checked_en": "2026-12-15"
+   "checked_en": "2026-12-15",
+   "reservation": "yes"
+  },
+  {
+   "cat": "mh",
+   "state": "महाराष्ट्र",
+   "dept": "वसई विरार शहर महानगरपालिका",
+   "post": "गट-क मधील १८ संवर्गांतील विविध पदे (कनिष्ठ अभियंता, लिपिक-टंकलेखक, उप-अग्निशमन केंद्र अधिकारी इ.)",
+   "count": "१५६",
+   "eligibility": "पदानुसार — ७वी पास ते पदवी; तपशील अधिकृत जाहिरातीत",
+   "last": "१७ डिसेंबर २०२६, रात्री ११:५५",
+   "apply": "फक्त ऑनलाइन, https://vvcmc.in/ येथे. अर्ज २६ नोव्हेंबर २०२६ पासून सुरू.",
+   "note": "गट-क मधील १८ संवर्गांतील एकूण १५६ पदे. दिव्यांग व्यक्तींसाठी एकूण पदसंख्येच्या ४% आरक्षण (जाहिरातीतील कलम ४.३); संवर्गनिहाय विभाजन जाहिरातीत दिलेले नाही. दिव्यांग उमेदवारांसाठी कमाल वयोमर्यादा ४५ वर्षे.",
+   "link": "https://vvcmc.in/recruitment/",
+   "pdf": "https://vvcmc.in/wp-content/uploads/2026/11/%E0%A4%9C%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%A4%20-%20FINAL.pdf",
+   "source": "वसई विरार शहर महानगरपालिका — अधिकृत जाहिरात (जावक क्र. वविशम/आस्था/1580/2026, दि. २५/११/२०२६)",
+   "checked": "2026-12-16",
+   "reservation": "yes",
+   "last_iso": "2026-12-17",
+   "dept_en": "Vasai Virar City Municipal Corporation",
+   "post_en": "Various Group-C posts in 18 cadres (Junior Engineer, Clerk-Typist, Deputy Fire Station Officer and others)",
+   "state_en": "Maharashtra",
+   "count_en": "156",
+   "eligibility_en": "Post-wise - 7th pass to graduate; details in the official advertisement",
+   "last_en": "17 December 2026, 11:55 pm",
+   "apply_en": "Online only, at https://vvcmc.in/. Applications opened on 26 November 2026.",
+   "note_en": "156 posts across 18 Group-C cadres. Disability reservation is 4% of the total posts (clause 4.3 of the advertisement); the advertisement does not give a cadre-wise split. The maximum age for candidates with disabilities is 45 years.",
+   "source_en": "Vasai Virar City Municipal Corporation - official advertisement (outward No. VVCMC/Astha/1580/2026 dated 25/11/2026)",
+   "checked_en": "2026-12-16"
   }
  ],
  "results": [
