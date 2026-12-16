@@ -96,7 +96,10 @@
    "note_en": "Notice published on 9 December 2026. The district website gives 9 December 2026 to 30 December 2026.",
    "source_en": "Nizamabad district website (official)",
    "count_en": "19",
-   "checked_en": "2026-12-16"
+   "checked_en": "2026-12-16",
+   "age_min": 18,
+   "age_max": 54,
+   "last_iso": "2026-12-30"
   },
   {
    "cat": "other",
@@ -118,17 +121,18 @@
    "note_en": "Notification No. A/136/2025. The notice and the application form were published on the district website on 14 December 2026; last date 31 December 2026, 5:00 pm. Send the application to the District Welfare Officer by registered post, or deliver it in person.",
    "source_en": "Mancherial district website (official) - notice and application form published on 14 December 2026",
    "count_en": "16",
-   "checked_en": "2026-12-16"
+   "checked_en": "2026-12-16",
+   "last_iso": "2026-12-31"
   },
   {
    "cat": "other",
    "state": "तेलंगणा",
    "dept": "जिल्हा कार्यालय, भद्राद्री कोठागुडेम — महिला, बाल, दिव्यांग व ज्येष्ठ नागरिक कल्याण विभाग",
    "post": "गट-४ व इतर गट-४ पदे (कनिष्ठ सहाय्यक, कार्यालयीन अधीनस्थ, स्वयंपाकी, पहारेकरी व इतर)",
-   "count": "४१",
+   "count": "३६",
    "last": "१८ डिसेंबर २०२६",
-   "apply": "अर्ज ऑफलाइन — जिल्हा कल्याण कार्यालयात नोंदणी डाकेने किंवा स्वतः जाऊन.",
-   "note": "सूचना क्र. B2/SRD/374/2026, दिनांक ३ डिसेंबर २०२६; सूचनेनुसार १५ दिवसांत अर्ज मागवले आहेत. सूचना व अर्जाचा नमुना जिल्हा संकेतस्थळावर.",
+   "apply": "अर्ज ऑफलाइन — जिल्हा कार्यालयात स्वतः किंवा अधिकृत व्यक्तीमार्फत द्यावा. डाकेने पाठवू नये.",
+   "note": "सूचना क्र. B2/SRD/374/2026, दिनांक ३ डिसेंबर २०२६; सूचनेनुसार १५ दिवसांत अर्ज मागवले आहेत. सूचनेच्या तक्त्यानुसार एकूण ३६ पदे — दृष्टी २५, श्रवण ६, अस्थि ३, बौद्धिक २; वृत्तांतांत ४१ पदे असे छापले आहे, ते सूचनेशी जुळत नाही. किमान ४०% अपंगत्व प्रमाणपत्र आवश्यक; श्रवणदोष असलेल्यांना ७५% आवश्यक. तात्पुरते प्रमाणपत्र चालणार नाही. सर्व पदे स्थानिक उमेदवारांसाठी.",
    "link": "https://kothagudem.telangana.gov.in/notification-application-for-the-recruitment-of-vacancies-reserved-for-persons-with-disabilities-pwds-in-bhadradri-kothagudem-district/",
    "source": "भद्राद्री कोठागुडेम जिल्हा संकेतस्थळ (अधिकृत) — सूचना व अर्ज नमुना; शेवटची तारीख वृत्तांतांनुसार १८ डिसेंबर २०२६",
    "checked": "2026-12-16",
@@ -136,11 +140,27 @@
    "dept_en": "District Office, Bhadradri Kothagudem - Department of Women, Children, Disabled and Senior Citizens Welfare",
    "post_en": "Group-IV and other Group-IV posts (Junior Assistant, Office Subordinate, Cook, Watchman and others)",
    "last_en": "18 December 2026",
-   "apply_en": "Apply offline - by registered post to the District Welfare Office, or in person.",
-   "note_en": "Notice No. B2/SRD/374/2026 dated 3 December 2026; applications were invited within 15 days. The notice and the application form are on the district website.",
+   "apply_en": "Apply offline - hand it in at the district office yourself or through an authorised person. Do not send it by post.",
+   "note_en": "Notice No. B2/SRD/374/2026 dated 3 December 2026; applications were invited within 15 days. The notice's own table totals 36 posts - visually impaired 25, hearing impaired 6, orthopaedic 3, intellectual 2; press reports said 41, which does not match the notice. A benchmark disability certificate of at least 40% is required, and 75% for hearing-impaired candidates. Temporary certificates are not accepted. All posts are for local candidates.",
    "source_en": "Bhadradri Kothagudem district website (official) - notice and application form; last date 18 December 2026 as reported in the press",
-   "count_en": "41",
-   "checked_en": "2026-12-16"
+   "count_en": "36",
+   "checked_en": "2026-12-16",
+   "age_min": 18,
+   "age_max": 54,
+   "disability_types": [
+    "visual",
+    "hearing",
+    "locomotor",
+    "intellectual"
+   ],
+   "docs": [
+    "Disability certificate (SADAREM/UDID) from the District Medical Board",
+    "Study certificates from 1st to 10th class",
+    "Certificates of the qualifying examination (SSC, Inter, Degree, PG or technical)",
+    "Proof of date of birth",
+    "Nativity certificate from the Mandal Tahsildar (if you did not study in any school)",
+    "Parents' nativity certificate (for those who studied in special schools for the visually or hearing impaired)"
+   ]
   },
   {
    "cat": "other",
