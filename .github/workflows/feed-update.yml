@@ -1,11 +1,13 @@
 name: feed-update
 # Writes divyang/feed.json from a base64 dispatch input, byte for byte.
-# Nothing is written unless the payload decodes to non-empty, valid JSON.
+# The input may be plain base64 or base64 of a gzip-compressed feed; the file
+# written is always the decompressed JSON. Nothing is written unless the
+# payload decodes to non-empty, valid JSON.
 on:
   workflow_dispatch:
     inputs:
       feed_b64:
-        description: "base64 of the complete feed.json (base64 -w0 feed.json)"
+        description: "base64 of the complete feed.json, plain or gzipped (base64 -w0 feed.json, or gzip -9 -c feed.json | base64 -w0)"
         required: true
 permissions:
   contents: write
@@ -21,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import base64, hashlib, json, os, pathlib, sys
+          import base64, gzip, hashlib, json, os, pathlib, sys
 
           raw = "".join(os.environ.get("FEED_B64", "").split())
           if not raw:
@@ -31,6 +33,12 @@ jobs:
               data = base64.b64decode(raw, validate=True)
           except Exception as e:
               sys.exit("REFUSED: payload is not valid base64: %s" % e)
+
+          if data[:2] == b"\x1f\x8b":
+              try:
+                  data = gzip.decompress(data)
+              except Exception as e:
+                  sys.exit("REFUSED: payload is gzipped but will not decompress: %s" % e)
 
           if not data.strip():
               sys.exit("REFUSED: decoded content is empty")
