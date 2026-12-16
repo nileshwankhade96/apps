@@ -74,7 +74,13 @@
    "note_en": "Applications were invited again because eligibility changed after the 4% reservation notification of 17 November 2026. Commerce 7 posts, Hindi, History and Political Science 5 each. The notice was published on the Directorate's website on 11 December 2026; the link given is the department home page, with the notice in its Latest Updates.",
    "source_en": "Directorate of School Education, Himachal Pradesh - the notice of 11 December 2026 on its official website; last date 31 December 2026 as reported in the press",
    "count_en": "37",
-   "checked_en": "2026-12-16"
+   "checked_en": "2026-12-16",
+   "disability_types": [
+    "visual",
+    "hearing",
+    "locomotor"
+   ],
+   "disability_types_complete": false
   },
   {
    "cat": "other",
@@ -99,7 +105,8 @@
    "checked_en": "2026-12-16",
    "age_min": 18,
    "age_max": 54,
-   "last_iso": "2026-12-30"
+   "last_iso": "2026-12-30",
+   "min_edu": "5th"
   },
   {
    "cat": "other",
@@ -160,7 +167,12 @@
     "Proof of date of birth",
     "Nativity certificate from the Mandal Tahsildar (if you did not study in any school)",
     "Parents' nativity certificate (for those who studied in special schools for the visually or hearing impaired)"
-   ]
+   ],
+   "min_disability_pct": {
+    "default": 40,
+    "hearing": 75
+   },
+   "disability_types_complete": true
   },
   {
    "cat": "other",
