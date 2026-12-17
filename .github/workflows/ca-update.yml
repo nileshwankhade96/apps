@@ -1,16 +1,13 @@
 name: ca-update
-# Writes divyang/ca.json from a base64 dispatch input, byte for byte.
-# The input may be plain base64 or base64 of a gzip-compressed file; the file
-# written is always the decompressed JSON. Nothing is written unless the
-# payload decodes to non-empty, valid JSON that carries a date and items.
-#
-# ca.json is the daily current-affairs item for the Divyang Naukri app. It is a
-# separate file from divyang/feed.json so that the job feed's payload ceiling is
-# never spent on current affairs. The file carries its own date: the app shows
-# the item as today's only when that date is today in Asia/Calcutta, shows it
-# under a "yesterday" heading when the date is yesterday, and otherwise says
-# that today's update has not arrived. A missing or stale file is therefore a
-# state the app can state plainly, not something it has to guess.
+# Writes divyang/ca.json from a base64 dispatch input, byte for byte (plain or
+# gzip; the file written is the decompressed JSON). Nothing is written unless it
+# is valid JSON with a date, at least one verified line, and a quiz whose
+# questions fit their own options. Kept out of feed.json so the job feed's
+# payload ceiling is never spent on current affairs. date is the day the file is
+# FOR in Asia/Calcutta, never a future day: the app shows it as today's only
+# when that date is today, under कालचे when it is yesterday, else "no update".
+# Contract: date; generated; items[] line/line_en/line_hi, src, src_name;
+# quiz[] q/q_en/q_hi, options[4]/options_en/options_hi, answer (1=first), src.
 on:
   workflow_dispatch:
     inputs:
@@ -32,65 +29,73 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import base64, gzip, hashlib, json, os, pathlib, sys
-
           raw = "".join(os.environ.get("CA_B64", "").split())
           if not raw:
               sys.exit("REFUSED: ca_b64 is empty")
-
           try:
               data = base64.b64decode(raw, validate=True)
           except Exception as e:
-              sys.exit("REFUSED: payload is not valid base64: %s" % e)
-
+              sys.exit("REFUSED: not valid base64: %s" % e)
           if data[:2] == b"\x1f\x8b":
               try:
                   data = gzip.decompress(data)
               except Exception as e:
-                  sys.exit("REFUSED: payload is gzipped but will not decompress: %s" % e)
-
+                  sys.exit("REFUSED: gzip will not decompress: %s" % e)
           if not data.strip():
               sys.exit("REFUSED: decoded content is empty")
-
           try:
               doc = json.loads(data.decode("utf-8"))
           except Exception as e:
-              sys.exit("REFUSED: decoded content is not valid JSON: %s" % e)
-
+              sys.exit("REFUSED: not valid JSON: %s" % e)
           if not isinstance(doc, dict):
               sys.exit("REFUSED: decoded JSON is not an object")
-
           date = doc.get("date")
           if not isinstance(date, str) or len(date) != 10 or date[4] != "-" or date[7] != "-":
-              sys.exit("REFUSED: payload has no date as YYYY-MM-DD")
-
-          items = doc.get("items")
+              sys.exit("REFUSED: no date as YYYY-MM-DD")
+          items = doc.get("items") or doc.get("lines")
           if not isinstance(items, list) or not items:
-              sys.exit("REFUSED: payload has no items array, or it is empty")
-
+              sys.exit("REFUSED: no items array, or it is empty")
           for i, it in enumerate(items):
               if not isinstance(it, dict):
                   sys.exit("REFUSED: item %d is not an object" % i)
-              for key in ("line", "line_en", "line_hi", "source", "source_title"):
-                  if not str(it.get(key, "")).strip():
-                      sys.exit("REFUSED: item %d is missing %s" % (i, key))
-              if not str(it.get("source", "")).startswith("http"):
-                  sys.exit("REFUSED: item %d source is not a URL" % i)
-
+              if not str(it.get("line") or it.get("text") or "").strip():
+                  sys.exit("REFUSED: item %d has no line" % i)
+              if not str(it.get("src") or it.get("url") or "").strip().startswith("http"):
+                  sys.exit("REFUSED: item %d has no source URL" % i)
+              if not str(it.get("src_name") or it.get("source_name") or "").strip():
+                  sys.exit("REFUSED: item %d has no source name" % i)
+          quiz = doc.get("quiz") or doc.get("paper")
+          if not isinstance(quiz, list) or not quiz:
+              sys.exit("REFUSED: no quiz array, or it is empty")
+          for i, q in enumerate(quiz):
+              if not isinstance(q, dict):
+                  sys.exit("REFUSED: question %d is not an object" % i)
+              if not str(q.get("q") or q.get("question") or "").strip():
+                  sys.exit("REFUSED: question %d has no text" % i)
+              opts = q.get("options")
+              if not isinstance(opts, list) or len(opts) != 4:
+                  sys.exit("REFUSED: question %d needs four options" % i)
+              if any(not str(o).strip() for o in opts):
+                  sys.exit("REFUSED: question %d has an empty option" % i)
+              ans = q.get("answer")
+              if not isinstance(ans, int) or ans < 1 or ans > len(opts):
+                  sys.exit("REFUSED: question %d answer is not 1 to %d" % (i, len(opts)))
+              if not str(q.get("src") or q.get("url") or "").strip().startswith("http"):
+                  sys.exit("REFUSED: question %d has no source URL" % i)
           path = pathlib.Path("divyang/ca.json")
           path.parent.mkdir(parents=True, exist_ok=True)
           path.write_bytes(data)
-
           digest = hashlib.sha256(data).hexdigest()
           print("wrote %d bytes" % len(data))
           print("sha256 %s" % digest)
-          print("date %s items %d" % (date, len(items)))
+          print("date %s items %d quiz %d" % (date, len(items), len(quiz)))
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
-              s.write("current affairs written\n\n")
-              s.write("```\n")
+              s.write("current affairs written\n\n```\n")
               s.write("bytes  %d\n" % len(data))
               s.write("sha256 %s\n" % digest)
               s.write("date   %s\n" % date)
               s.write("items  %d\n" % len(items))
+              s.write("quiz   %d\n" % len(quiz))
               s.write("```\n")
           PY
       - name: Commit
@@ -99,15 +104,6 @@ jobs:
           git config user.name build-bot
           git config user.email bot@users.noreply.github.com
           git add divyang/ca.json
-          if git diff --cached --quiet; then echo "no change: ca.json is already identical"; exit 0; fi
+          if git diff --cached --quiet; then echo "no change: ca.json is identical"; exit 0; fi
           git commit -m "update divyang/ca.json"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 3; done
-      - name: Show what is in the repo now
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import hashlib, pathlib
-          b = pathlib.Path("divyang/ca.json").read_bytes()
-          print("repo file bytes %d" % len(b))
-          print("repo file sha256 %s" % hashlib.sha256(b).hexdigest())
-          PY
