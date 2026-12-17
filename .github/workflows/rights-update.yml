@@ -103,3 +103,12 @@ jobs:
               s.write("cutoffs %d\n" % len(cut))
               s.write("```\n")
           PY
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name build-bot
+          git config user.email bot@users.noreply.github.com
+          git add divyang/rights.json
+          if git diff --cached --quiet; then echo "no change: rights.json is identical"; exit 0; fi
+          git commit -m "update divyang/rights.json"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 3; done
