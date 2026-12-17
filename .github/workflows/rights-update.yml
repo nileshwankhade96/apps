@@ -1,0 +1,105 @@
+name: rights-update
+# Writes divyang/rights.json from a base64 dispatch input, byte for byte (plain or
+# gzip; the file written is the decompressed JSON). Nothing is written unless it
+# is valid JSON with a built date, at least one rights entry, and for every entry
+# the six fields the app reads: title, what, who, documents, where, source.
+# cutoffs[] may be empty; an empty list means no commission has printed a figure
+# yet, and the app must not treat that as a cut-off of zero.
+# Contract: built, checked, note; rights[] id/title/title_en/what/what_en/who/
+# who_en/documents[]/documents_en[]/where/where_en/source/source_name/
+# source_name_en/checked; cutoffs[] exam/exam_en/source/source_name/checked plus
+# the printed figures as text.
+on:
+  workflow_dispatch:
+    inputs:
+      rights_b64:
+        description: "base64 of the complete rights.json, plain or gzipped (base64 -w0 rights.json, or gzip -9 -c rights.json | base64 -w0)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the payload and write the file
+        env:
+          RIGHTS_B64: ${{ inputs.rights_b64 }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, datetime, gzip, hashlib, json, os, pathlib, sys
+          raw = "".join(os.environ.get("RIGHTS_B64", "").split())
+          if not raw:
+              sys.exit("REFUSED: rights_b64 is empty")
+          try:
+              data = base64.b64decode(raw, validate=True)
+          except Exception as e:
+              sys.exit("REFUSED: not valid base64: %s" % e)
+          if data[:2] == b"\x1f\x8b":
+              try:
+                  data = gzip.decompress(data)
+              except Exception as e:
+                  sys.exit("REFUSED: gzip will not decompress: %s" % e)
+          try:
+              doc = json.loads(data.decode("utf-8"))
+          except Exception as e:
+              sys.exit("REFUSED: not valid JSON: %s" % e)
+          if not isinstance(doc, dict):
+              sys.exit("REFUSED: decoded JSON is not an object")
+          ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+          today = datetime.datetime.now(ist).date().isoformat()
+          def day(value, label):
+              if not isinstance(value, str) or len(value) != 10 or value[4] != "-" or value[7] != "-":
+                  sys.exit("REFUSED: %s is not YYYY-MM-DD" % label)
+              if value > today:
+                  sys.exit("REFUSED: %s is in the future (today in Asia/Calcutta is %s)" % (label, today))
+          day(doc.get("built"), "built")
+          rights = doc.get("rights")
+          if not isinstance(rights, list) or not rights:
+              sys.exit("REFUSED: no rights array, or it is empty")
+          for i, r in enumerate(rights):
+              if not isinstance(r, dict):
+                  sys.exit("REFUSED: rights %d is not an object" % i)
+              for key in ("id", "title", "what", "who", "where"):
+                  if not str(r.get(key, "")).strip():
+                      sys.exit("REFUSED: rights %d is missing %s" % (i, key))
+              docs = r.get("documents")
+              if not isinstance(docs, list) or not docs:
+                  sys.exit("REFUSED: rights %d has no documents list" % i)
+              if any(not str(d).strip() for d in docs):
+                  sys.exit("REFUSED: rights %d has an empty document line" % i)
+              if not str(r.get("source", "")).strip().startswith("http"):
+                  sys.exit("REFUSED: rights %d has no source URL" % i)
+              day(r.get("checked"), "rights %d checked" % i)
+          cut = doc.get("cutoffs")
+          if cut is None:
+              sys.exit("REFUSED: cutoffs key is missing (use an empty list when there is none)")
+          if not isinstance(cut, list):
+              sys.exit("REFUSED: cutoffs is not a list")
+          for i, c in enumerate(cut):
+              if not isinstance(c, dict):
+                  sys.exit("REFUSED: cutoff %d is not an object" % i)
+              if not str(c.get("exam", "")).strip():
+                  sys.exit("REFUSED: cutoff %d has no exam name" % i)
+              if not str(c.get("source", "")).strip().startswith("http"):
+                  sys.exit("REFUSED: cutoff %d has no source URL" % i)
+              day(c.get("checked"), "cutoff %d checked" % i)
+          if b"null" in data and json.dumps(doc, sort_keys=True) != json.dumps(json.loads(data.decode("utf-8"), object_hook=lambda o: {k: v for k, v in o.items() if v is not None}), sort_keys=True):
+              sys.exit("REFUSED: payload contains a JSON null")
+          path = pathlib.Path("divyang/rights.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_bytes(data)
+          digest = hashlib.sha256(data).hexdigest()
+          print("wrote %d bytes" % len(data))
+          print("sha256 %s" % digest)
+          print("rights %d cutoffs %d" % (len(rights), len(cut)))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
+              s.write("rights written\n\n```\n")
+              s.write("bytes  %d\n" % len(data))
+              s.write("sha256 %s\n" % digest)
+              s.write("rights %d\n" % len(rights))
+              s.write("cutoffs %d\n" % len(cut))
+              s.write("```\n")
+          PY
