@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import base64, gzip, hashlib, json, os, pathlib, sys
+          import base64, datetime, gzip, hashlib, json, os, pathlib, sys
           raw = "".join(os.environ.get("CA_B64", "").split())
           if not raw:
               sys.exit("REFUSED: ca_b64 is empty")
@@ -52,6 +52,10 @@ jobs:
           date = doc.get("date")
           if not isinstance(date, str) or len(date) != 10 or date[4] != "-" or date[7] != "-":
               sys.exit("REFUSED: no date as YYYY-MM-DD")
+          ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+          today = datetime.datetime.now(ist).date().isoformat()
+          if date > today:
+              sys.exit("REFUSED: date %s is in the future (today in Asia/Calcutta is %s)" % (date, today))
           items = doc.get("items") or doc.get("lines")
           if not isinstance(items, list) or not items:
               sys.exit("REFUSED: no items array, or it is empty")
