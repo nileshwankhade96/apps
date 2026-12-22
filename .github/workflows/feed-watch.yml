@@ -83,8 +83,6 @@ jobs:
                           unstable.append({"id": sid, "url": rec["url"], "difference": round(diff, 3)})
                       elif diff > THRESHOLD:
                           changed.append({"id": sid, "url": rec["url"], "difference": round(diff, 3)})
-                  elif rec["ok"] and old and old.get("ok") is False:
-                      changed.append({"id": sid, "url": rec["url"], "difference": None})
                   if not rec["ok"]:
                       unreachable.append({"id": sid, "url": rec["url"], "error": rec["error"]})
                   if (not rec["ok"]) and old.get("ok"):
