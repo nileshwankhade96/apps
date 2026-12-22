@@ -7,8 +7,9 @@ name: feed-watch
 #
 # Change signal: every digit is removed from the page text first, so a rotating
 # date or a counter cannot raise a flag; the text is then cut into 12-word
-# windows and a page counts as changed only when more than 2 per cent of its
-# windows differ from the previous morning.
+# windows. A page counts as changed when more than 2 per cent of its windows
+# differ from the previous morning, and as unstable - not changed - when more
+# than half of them do, which is a page that renders differently on every load.
 on:
   schedule:
     - cron: "30 0 * * *"   # 06:00 Asia/Calcutta, daily
@@ -32,7 +33,8 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
           now = datetime.datetime.now(IST).replace(microsecond=0).isoformat()
-          THRESHOLD = 0.02
+          THRESHOLD = 0.02   # more than 2 per cent of windows must differ to count as a change
+          UNSTABLE = 0.50    # more than half the page rewritten between two fetches: the page is not stable
           CAP = 200
           sources = json.load(open("divyang/watch-sources.json", encoding="utf-8"))["sources"]
           state_path = pathlib.Path("divyang/watch-state.json")
@@ -69,7 +71,7 @@ jobs:
               except Exception as e:
                   return sid, {"ok": False, "error": ("%s: %s" % (type(e).__name__, e))[:200], "url": s["url"]}
 
-          state, changed, errors, unreachable = {}, [], [], []
+          state, changed, errors, unreachable, unstable = {}, [], [], [], []
           with ThreadPoolExecutor(max_workers=8) as ex:
               for sid, rec in ex.map(one, sources):
                   state[sid] = rec
@@ -77,7 +79,9 @@ jobs:
                   if rec["ok"] and old.get("ok") and old.get("sig"):
                       a, b = set(old["sig"]), set(rec["sig"])
                       diff = 1.0 - (len(a & b) / len(a | b)) if (a | b) else 0.0
-                      if diff > THRESHOLD:
+                      if diff > UNSTABLE:
+                          unstable.append({"id": sid, "url": rec["url"], "difference": round(diff, 3)})
+                      elif diff > THRESHOLD:
                           changed.append({"id": sid, "url": rec["url"], "difference": round(diff, 3)})
                   elif rec["ok"] and old and old.get("ok") is False:
                       changed.append({"id": sid, "url": rec["url"], "difference": None})
@@ -88,20 +92,20 @@ jobs:
 
           pathlib.Path("divyang/watch-state.json").write_text(
               json.dumps({"generated": now, "threshold": THRESHOLD, "sources": state}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-          watch = {"generated": now, "threshold": THRESHOLD, "checked": len(sources),
+          watch = {"generated": now, "threshold": THRESHOLD, "unstable_above": UNSTABLE, "checked": len(sources),
                    "answered": sum(1 for r in state.values() if r["ok"]),
-                   "changed": changed, "errors": errors, "unreachable": unreachable}
+                   "changed": changed, "unstable": unstable, "errors": errors, "unreachable": unreachable}
           pathlib.Path("divyang/watch.json").write_text(
               json.dumps(watch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-          print("checked %d answered %d changed %d errors %d unreachable %d"
-                % (len(sources), watch["answered"], len(changed), len(errors), len(unreachable)))
+          print("checked %d answered %d changed %d unstable %d errors %d unreachable %d"
+                % (len(sources), watch["answered"], len(changed), len(unstable), len(errors), len(unreachable)))
           for c in changed:
               print("changed:", c["id"], c["url"], c["difference"])
           for e in errors:
               print("error:", e["id"], e["error"])
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
-              s.write("feed-watch\n\n```\nchecked %d\nanswered %d\nchanged %d\nerrors %d\nunreachable %d\n```\n"
-                      % (len(sources), watch["answered"], len(changed), len(errors), len(unreachable)))
+              s.write("feed-watch\n\n```\nchecked %d\nanswered %d\nchanged %d\nunstable %d\nerrors %d\nunreachable %d\n```\n"
+                      % (len(sources), watch["answered"], len(changed), len(unstable), len(errors), len(unreachable)))
           PY
       - name: Commit the watch state
         run: |
