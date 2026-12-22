@@ -55,7 +55,7 @@ jobs:
               except Exception as e:
                   return sid, {"ok": False, "error": ("%s: %s" % (type(e).__name__, e))[:200], "url": s["url"]}
 
-          state, changed, errors = {}, [], []
+          state, changed, errors, unreachable = {}, [], [], []
           with ThreadPoolExecutor(max_workers=8) as ex:
               for sid, rec in ex.map(one, sources):
                   state[sid] = rec
@@ -66,19 +66,21 @@ jobs:
                       changed.append({"id": sid, "url": rec["url"], "kind": "answering again"})
                   elif (not rec["ok"]) and old.get("ok"):
                       errors.append({"id": sid, "url": rec["url"], "error": rec["error"]})
+                  if not rec["ok"]:
+                      unreachable.append({"id": sid, "url": rec["url"], "error": rec["error"]})
 
           pathlib.Path("divyang/watch-state.json").write_text(
               json.dumps({"generated": now, "sources": state}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-          watch = {"generated": now, "checked": len(sources), "changed": changed, "errors": errors}
+          watch = {"generated": now, "checked": len(sources), "changed": changed, "errors": errors, "unreachable": unreachable}
           pathlib.Path("divyang/watch.json").write_text(
               json.dumps(watch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-          print("checked %d sources, changed %d, errors %d" % (len(sources), len(changed), len(errors)))
+          print("checked %d sources, changed %d, errors %d, unreachable %d" % (len(sources), len(changed), len(errors), len(unreachable)))
           for c in changed:
               print("changed:", c["id"], c["url"])
           for e in errors:
               print("error:", e["id"], e["error"])
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
-              s.write("feed-watch\n\n```\nchecked %d\nchanged %d\nerrors %d\n```\n" % (len(sources), len(changed), len(errors)))
+              s.write("feed-watch\n\n```\nchecked %d\nchanged %d\nerrors %d\nunreachable %d\n```\n" % (len(sources), len(changed), len(errors), len(unreachable)))
           PY
       - name: Commit the watch state
         run: |
