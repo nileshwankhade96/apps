@@ -1,10 +1,14 @@
 name: feed-watch
-# Watches the official notice pages the feed points at, keeps a hash of each
-# page, and commits divyang/watch-state.json plus divyang/watch.json whenever a
-# page changes or a source starts or stops answering.
+# Watches the official notice pages the feed points at and records which of
+# them moved, so a change cannot sit unseen until the next discovery run.
 # It never touches divyang/feed.json: deciding what a change means - whether it
-# is a PWD vacancy, what its deadline is, whether an old one was extended - is
-# the agent's work. This workflow only makes sure a change cannot sit unseen.
+# is a PWD vacancy, what its deadline is, whether an old notice was extended -
+# is the agent's work. This workflow only points at the pages that moved.
+#
+# Change signal: every digit is removed from the page text first, so a rotating
+# date or a counter cannot raise a flag; the text is then cut into 12-word
+# windows and a page counts as changed only when more than 2 per cent of its
+# windows differ from the previous morning.
 on:
   schedule:
     - cron: "30 0 * * *"   # 06:00 Asia/Calcutta, daily
@@ -20,7 +24,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch every source and record what changed
+      - name: Fetch every source and record what moved
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -28,6 +32,8 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
           now = datetime.datetime.now(IST).replace(microsecond=0).isoformat()
+          THRESHOLD = 0.02
+          CAP = 200
           sources = json.load(open("divyang/watch-sources.json", encoding="utf-8"))["sources"]
           state_path = pathlib.Path("divyang/watch-state.json")
           prev = {}
@@ -38,20 +44,28 @@ jobs:
                   prev = {}
 
           def fetch(url):
-              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; feed-watch/1.0)"})
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; feed-watch/1.1)"})
               with urllib.request.urlopen(req, timeout=30) as r:
                   raw = r.read(3000000)
                   enc = r.headers.get_content_charset() or "utf-8"
               txt = raw.decode(enc, "replace")
               txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", txt, flags=re.S | re.I)
               txt = re.sub(r"<[^>]+>", " ", txt)
-              return re.sub(r"\s+", " ", txt).strip()
+              txt = re.sub(r"\s+", " ", txt).strip()
+              return re.sub(r"[0-9\u0966-\u096f]", "", txt)
+
+          def windows(t, k=12):
+              w = t.split()
+              if len(w) < k:
+                  return [hashlib.sha1(t.encode()).hexdigest()[:10]], 1
+              hs = {hashlib.sha1(" ".join(w[i:i + k]).encode()).hexdigest()[:10] for i in range(len(w) - k + 1)}
+              return sorted(hs)[:CAP], len(hs)
 
           def one(s):
               sid = s["id"]
               try:
-                  txt = fetch(s["url"])
-                  return sid, {"ok": True, "hash": hashlib.sha256(txt.encode()).hexdigest(), "chars": len(txt), "url": s["url"]}
+                  sig, total = windows(fetch(s["url"]))
+                  return sid, {"ok": True, "sig": sig, "n": total, "url": s["url"]}
               except Exception as e:
                   return sid, {"ok": False, "error": ("%s: %s" % (type(e).__name__, e))[:200], "url": s["url"]}
 
@@ -60,27 +74,34 @@ jobs:
               for sid, rec in ex.map(one, sources):
                   state[sid] = rec
                   old = prev.get(sid) or {}
-                  if rec["ok"] and old.get("ok") and old.get("hash") and old["hash"] != rec["hash"]:
-                      changed.append({"id": sid, "url": rec["url"], "kind": "page changed"})
+                  if rec["ok"] and old.get("ok") and old.get("sig"):
+                      a, b = set(old["sig"]), set(rec["sig"])
+                      diff = 1.0 - (len(a & b) / len(a | b)) if (a | b) else 0.0
+                      if diff > THRESHOLD:
+                          changed.append({"id": sid, "url": rec["url"], "difference": round(diff, 3)})
                   elif rec["ok"] and old and old.get("ok") is False:
-                      changed.append({"id": sid, "url": rec["url"], "kind": "answering again"})
-                  elif (not rec["ok"]) and old.get("ok"):
-                      errors.append({"id": sid, "url": rec["url"], "error": rec["error"]})
+                      changed.append({"id": sid, "url": rec["url"], "difference": None})
                   if not rec["ok"]:
                       unreachable.append({"id": sid, "url": rec["url"], "error": rec["error"]})
+                  if (not rec["ok"]) and old.get("ok"):
+                      errors.append({"id": sid, "url": rec["url"], "error": rec["error"]})
 
           pathlib.Path("divyang/watch-state.json").write_text(
-              json.dumps({"generated": now, "sources": state}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-          watch = {"generated": now, "checked": len(sources), "changed": changed, "errors": errors, "unreachable": unreachable}
+              json.dumps({"generated": now, "threshold": THRESHOLD, "sources": state}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+          watch = {"generated": now, "threshold": THRESHOLD, "checked": len(sources),
+                   "answered": sum(1 for r in state.values() if r["ok"]),
+                   "changed": changed, "errors": errors, "unreachable": unreachable}
           pathlib.Path("divyang/watch.json").write_text(
               json.dumps(watch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-          print("checked %d sources, changed %d, errors %d, unreachable %d" % (len(sources), len(changed), len(errors), len(unreachable)))
+          print("checked %d answered %d changed %d errors %d unreachable %d"
+                % (len(sources), watch["answered"], len(changed), len(errors), len(unreachable)))
           for c in changed:
-              print("changed:", c["id"], c["url"])
+              print("changed:", c["id"], c["url"], c["difference"])
           for e in errors:
               print("error:", e["id"], e["error"])
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
-              s.write("feed-watch\n\n```\nchecked %d\nchanged %d\nerrors %d\nunreachable %d\n```\n" % (len(sources), len(changed), len(errors), len(unreachable)))
+              s.write("feed-watch\n\n```\nchecked %d\nanswered %d\nchanged %d\nerrors %d\nunreachable %d\n```\n"
+                      % (len(sources), watch["answered"], len(changed), len(errors), len(unreachable)))
           PY
       - name: Commit the watch state
         run: |
