@@ -1,0 +1,225 @@
+{
+ "note": "Official notice pages the feed watches, one per state or central board.",
+ "sources": [
+  {
+   "id": "state-gujarat",
+   "state": "Gujarat",
+   "url": "https://gpsc.gujarat.gov.in/"
+  },
+  {
+   "id": "state-haryana",
+   "state": "Haryana",
+   "url": "https://hpsc.gov.in/en-us/"
+  },
+  {
+   "id": "state-maharashtra-mpsc",
+   "state": "Maharashtra",
+   "url": "https://mpsc.gov.in/"
+  },
+  {
+   "id": "state-andhra-pradesh",
+   "state": "Andhra Pradesh",
+   "url": "https://psc.ap.gov.in/"
+  },
+  {
+   "id": "state-assam",
+   "state": "Assam",
+   "url": "https://apsc.nic.in/"
+  },
+  {
+   "id": "state-bihar",
+   "state": "Bihar",
+   "url": "https://bpsc.bihar.gov.in/"
+  },
+  {
+   "id": "state-chandigarh",
+   "state": "Chandigarh",
+   "url": "https://chandigarh.gov.in/"
+  },
+  {
+   "id": "state-chhattisgarh",
+   "state": "Chhattisgarh",
+   "url": "https://psc.cg.gov.in/"
+  },
+  {
+   "id": "state-delhi",
+   "state": "Delhi",
+   "url": "https://dsssb.delhi.gov.in/"
+  },
+  {
+   "id": "state-dnh-dd",
+   "state": "Dadra and Nagar Haveli and Daman and Diu",
+   "url": "https://ddd.gov.in/"
+  },
+  {
+   "id": "state-goa",
+   "state": "Goa",
+   "url": "https://gpsc.goa.gov.in/"
+  },
+  {
+   "id": "state-himachal-pradesh",
+   "state": "Himachal Pradesh",
+   "url": "https://hppsc.hp.gov.in/"
+  },
+  {
+   "id": "state-jammu-kashmir",
+   "state": "Jammu and Kashmir",
+   "url": "https://jkpsc.nic.in/"
+  },
+  {
+   "id": "state-jharkhand",
+   "state": "Jharkhand",
+   "url": "https://www.jpsc.gov.in/"
+  },
+  {
+   "id": "state-karnataka",
+   "state": "Karnataka",
+   "url": "https://kpsc.kar.nic.in/"
+  },
+  {
+   "id": "state-kerala",
+   "state": "Kerala",
+   "url": "https://www.keralapsc.gov.in/"
+  },
+  {
+   "id": "state-ladakh",
+   "state": "Ladakh",
+   "url": "https://ladakh.gov.in/"
+  },
+  {
+   "id": "state-lakshadweep",
+   "state": "Lakshadweep",
+   "url": "https://lakshadweep.gov.in/"
+  },
+  {
+   "id": "state-madhya-pradesh",
+   "state": "Madhya Pradesh",
+   "url": "https://mppsc.mp.gov.in/"
+  },
+  {
+   "id": "state-manipur",
+   "state": "Manipur",
+   "url": "https://mpscmanipur.gov.in/"
+  },
+  {
+   "id": "state-meghalaya",
+   "state": "Meghalaya",
+   "url": "https://mpsc.nic.in/"
+  },
+  {
+   "id": "state-mizoram",
+   "state": "Mizoram",
+   "url": "https://mizoram.gov.in/"
+  },
+  {
+   "id": "state-nagaland",
+   "state": "Nagaland",
+   "url": "https://npsc.nagaland.gov.in/"
+  },
+  {
+   "id": "state-odisha",
+   "state": "Odisha",
+   "url": "https://www.opsc.gov.in/"
+  },
+  {
+   "id": "state-puducherry",
+   "state": "Puducherry",
+   "url": "https://www.py.gov.in/"
+  },
+  {
+   "id": "state-punjab",
+   "state": "Punjab",
+   "url": "https://ppsc.gov.in/"
+  },
+  {
+   "id": "state-rajasthan",
+   "state": "Rajasthan",
+   "url": "https://rpsc.rajasthan.gov.in/"
+  },
+  {
+   "id": "state-tamil-nadu",
+   "state": "Tamil Nadu",
+   "url": "https://www.tnpsc.gov.in/"
+  },
+  {
+   "id": "state-telangana",
+   "state": "Telangana",
+   "url": "https://www.tgpsc.gov.in/"
+  },
+  {
+   "id": "state-tripura",
+   "state": "Tripura",
+   "url": "https://tpsc.tripura.gov.in/"
+  },
+  {
+   "id": "state-up",
+   "state": "Uttar Pradesh",
+   "url": "https://uppsc.up.nic.in/"
+  },
+  {
+   "id": "state-uttarakhand",
+   "state": "Uttarakhand",
+   "url": "https://ukpsc.net.in/"
+  },
+  {
+   "id": "state-west-bengal",
+   "state": "West Bengal",
+   "url": "https://pscwbapplication.in/"
+  },
+  {
+   "id": "mh-amravati-collector-bharti",
+   "state": "Maharashtra",
+   "url": "https://amravati.gov.in/"
+  },
+  {
+   "id": "mh-zp-amravati-bharti",
+   "state": "Maharashtra",
+   "url": "https://zpamravati.gov.in/"
+  },
+  {
+   "id": "rrb-boards-portal",
+   "state": "national",
+   "url": "https://rrb.indianrailways.gov.in/"
+  },
+  {
+   "id": "ssc-notice-board",
+   "state": "national",
+   "url": "https://ssc.gov.in/home/notice-board"
+  },
+  {
+   "id": "upsc-advertisements",
+   "state": "national",
+   "url": "https://www.upsc.gov.in/advertisements/"
+  },
+  {
+   "id": "ibps-csa-xvi",
+   "state": "national",
+   "url": "https://www.ibps.in/index.php/clerical-cadre-xvi/"
+  },
+  {
+   "id": "ibps-po-mt-xvi",
+   "state": "national",
+   "url": "https://www.ibps.in/index.php/management-trainees-xvi/"
+  },
+  {
+   "id": "ibps-rrb-xv-office-assistant",
+   "state": "national",
+   "url": "https://www.ibps.in/index.php/rural-bank-xv/"
+  },
+  {
+   "id": "sbi-ja-2026-27",
+   "state": "national",
+   "url": "https://sbi.co.in/web/careers/current-openings"
+  },
+  {
+   "id": "depwd-mh-2105-2026-12-04",
+   "state": "national",
+   "url": "https://depwd.maharashtra.gov.in/%e0%a4%a6%e0%a4%bf%e0%a4%b5%e0%a5%8d%e0%a4%af%e0%a4%be%e0%a4%82%e0%a4%97-%e0%a4%b8%e0%a4%95%e0%a5%8d%e0%a4%b7%e0%a4%ae%e0%a5%80%e0%a4%95%e0%a4%b0%e0%a4%a3%e0%a4%be%e0%a4%b8%e0%a4%be%e0%a4%a0%e0%a5%80/"
+  },
+  {
+   "id": "mp-sjmis-ag3-gwalior-2026",
+   "state": "Madhya Pradesh",
+   "url": "https://sparsh.mp.gov.in/SJMIS/Public/ShowPostAdvt.aspx"
+  }
+ ]
+}
